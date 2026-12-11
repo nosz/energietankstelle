@@ -19,7 +19,8 @@
 	// Sprachcode der App -> Sprech-Sprache.
 	var SPRECH_SPRACHE = {
 		de: "de-DE", en: "en-US", es: "es-ES", pl: "pl-PL", it: "it-IT", ru: "ru-RU",
-		tu: "tr-TR", vi: "vi-VN", ba: "bn-BD", un: "hu-HU", ukr: "uk-UA", china: "zh-CN"
+		tu: "tr-TR", vi: "vi-VN", ba: "bn-BD", un: "hu-HU", ukr: "uk-UA", china: "zh-CN",
+		sq: "sq-AL", hr: "hr-HR"
 	};
 
 	// Oberflächen-Texte: [Vorlesen, An, Aus, Stimme, Automatisch]. Fehlt eine Sprache, gilt "en".
@@ -35,7 +36,9 @@
 		ba: ["জোরে পড়ুন", "চালু", "বন্ধ", "কণ্ঠ", "স্বয়ংক্রিয়"],
 		un: ["Felolvasás", "Be", "Ki", "Hang", "Automatikus"],
 		ukr: ["Читати вголос", "Увімк.", "Вимк.", "Голос", "Автоматично"],
-		china: ["朗读", "开", "关", "声音", "自动"]
+		china: ["朗读", "开", "关", "声音", "自动"],
+		sq: ["Lexo me zë", "Ndezur", "Fikur", "Zëri", "Automatik"],
+		hr: ["Čitaj naglas", "Uklj.", "Isklj.", "Glas", "Automatski"]
 	};
 
 	// Texte der Aufnahme-Knöpfe: [Aufnehmen, Stopp, Anhören, Aufnahme löschen, Mikrofon nicht erlaubt, Speichern nicht möglich].
@@ -51,7 +54,9 @@
 		ba: ["রেকর্ড", "থামুন", "শুনুন", "রেকর্ডিং মুছুন", "মাইক্রোফোনের অনুমতি নেই", "সংরক্ষণ করা যায়নি", "রেকর্ড করা সম্ভব নয়"],
 		un: ["Felvétel", "Leállítás", "Lejátszás", "Felvétel törlése", "A mikrofon nem engedélyezett", "Nem sikerült menteni", "A felvétel nem lehetséges"],
 		ukr: ["Записати", "Стоп", "Слухати", "Видалити запис", "Мікрофон не дозволено", "Не вдалося зберегти", "Запис неможливий"],
-		china: ["录音", "停止", "播放", "删除录音", "麦克风未被允许", "无法保存", "无法录音"]
+		china: ["录音", "停止", "播放", "删除录音", "麦克风未被允许", "无法保存", "无法录音"],
+		sq: ["Inço", "Ndalo", "Dëgjo", "Fshi regjistrimin", "Mikrofoni nuk lejohet", "Ruajtja nuk u krye", "Regjistrimi nuk është i mundur"],
+		hr: ["Snimi", "Zaustavi", "Poslušaj", "Izbriši snimku", "Mikrofon nije dopušten", "Spremanje nije uspjelo", "Snimanje nije moguće"]
 	};
 
 	var an = false;
@@ -307,7 +312,9 @@
 		ba: ["পরীক্ষা", "হ্যালো! নির্বাচিত কণ্ঠ এভাবেই শোনায়।"],
 		un: ["Teszt", "Szia! Így hangzik a kiválasztott hang."],
 		ukr: ["Перевірити", "Привіт! Ось як звучить вибраний голос."],
-		china: ["试听", "你好！所选语音听起来就是这样。"]
+		china: ["试听", "你好！所选语音听起来就是这样。"],
+		sq: ["Provo", "Përshëndetje! Kështu tingëllon zëri i zgjedhur."],
+		hr: ["Isprobaj", "Bok! Ovako zvuči odabrani glas."]
 	};
 
 	// Hinweis, wenn für die gewählte Sprache keine Stimme auf dem Gerät installiert ist.
@@ -323,7 +330,9 @@
 		ba: "এই ডিভাইসে এই ভাষার জন্য কোনো কণ্ঠ ইনস্টল করা নেই, তাই জোরে পড়া হবে না।",
 		un: "Ezen az eszközön nincs telepítve hang ehhez a nyelvhez, ezért nem olvassa fel.",
 		ukr: "На цьому пристрої не встановлено голос для цієї мови, тому читання вголос вимкнено.",
-		china: "此设备上没有安装该语言的语音，因此不会朗读。"
+		china: "此设备上没有安装该语言的语音，因此不会朗读。",
+		sq: "Në këtë pajisje nuk ka zë të instaluar për këtë gjuhë, prandaj nuk lexohet me zë.",
+		hr: "Na ovom uređaju nije instaliran glas za ovaj jezik, zato se ništa ne čita naglas."
 	};
 
 	function stimmen() {
@@ -734,7 +743,7 @@
 	var btnEigene = el("btn_eigene");
 	if (btnEigene) btnEigene.addEventListener("click", oberflaecheAktualisieren);
 	document.addEventListener("click", function (ev) {
-		if (ev.target.closest && ev.target.closest("#sprache, #sprache1, #sprache2")) {
+		if (ev.target.closest && ev.target.closest("#sprache, #sprache1, #sprache2, #sprache3")) {
 			setTimeout(oberflaecheAktualisieren, 50);
 		}
 	});

@@ -24,7 +24,9 @@
 		ba: "ছবিটি এনার্জি স্টেশন থেকে:",
 		un: "A kép az Energiaállomásról való:",
 		ukr: "Зображення з Енергетичної заправки:",
-		china: "图片来自能量加油站："
+		china: "图片来自能量加油站：",
+		sq: "Foto nga Stacioni i Energjisë:",
+		hr: "Slika s Energetske postaje:"
 	};
 
 	// Beschriftung der Zeile in den Optionen und Überschrift des Panels.
@@ -40,11 +42,14 @@
 		ba: "শেয়ার করার সময় নোট যোগ করুন",
 		un: "Megjegyzés hozzáadása megosztáskor",
 		ukr: "Додавати примітку під час надсилання",
-		china: "分享时附带说明"
+		china: "分享时附带说明",
+		sq: "Shto një shënim kur ndan",
+		hr: "Dodaj napomenu pri dijeljenju"
 	};
 	var PANEL = {
 		de: "Teilen", en: "Share", es: "Compartir", pl: "Udostępnianie", it: "Condivisione", ru: "Отправка",
-		tu: "Paylaşım", vi: "Chia sẻ", ba: "শেয়ার", un: "Megosztás", ukr: "Надсилання", china: "分享"
+		tu: "Paylaşım", vi: "Chia sẻ", ba: "শেয়ার", un: "Megosztás", ukr: "Надсилання", china: "分享",
+		sq: "Ndarja", hr: "Dijeljenje"
 	};
 
 	// Beschriftung des Eingabefelds für den eigenen Text und des Zurücksetzen-Knopfs: [Feld, Zurücksetzen].
@@ -60,7 +65,9 @@
 		ba: ["নিজের লেখা (ডিফল্ট লেখার জন্য ফাঁকা রাখুন)", "রিসেট"],
 		un: ["Saját szöveg (hagyd üresen az alapértelmezetthez)", "Visszaállítás"],
 		ukr: ["Власний текст (залиште порожнім для стандартного)", "Скинути"],
-		china: ["自定义文字（留空则使用默认文字）", "恢复默认"]
+		china: ["自定义文字（留空则使用默认文字）", "恢复默认"],
+		sq: ["Teksti yt (lëre bosh për tekstin standard)", "Rivendos"],
+		hr: ["Vlastiti tekst (ostavi prazno za standardni tekst)", "Vrati"]
 	};
 	var EIGEN_KEY = "teilenText";
 	var EIGEN_MAX = 300;
@@ -168,7 +175,7 @@
 	var btnEigene = el("btn_eigene");
 	if (btnEigene) btnEigene.addEventListener("click", aktualisieren);
 	document.addEventListener("click", function (ev) {
-		if (ev.target.closest && ev.target.closest("#sprache, #sprache1, #sprache2")) setTimeout(aktualisieren, 50);
+		if (ev.target.closest && ev.target.closest("#sprache, #sprache1, #sprache2, #sprache3")) setTimeout(aktualisieren, 50);
 	});
 
 	aktualisieren();

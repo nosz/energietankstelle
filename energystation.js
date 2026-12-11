@@ -155,6 +155,24 @@ function setLanguage(langCode) {
             localStorage.setItem("langEnergieText1", "你的能量加油站<br><img src='img/energietankstelle_1.png'>");
             localStorage.setItem("langEnergieText2", "点击并一次又一次地<br>为自己充能<br>用你的心智");
             break;
+        case "sq":
+            document.getElementById("text1").innerHTML = "Stacioni yt i energjisë<br><img src='img/energietankstelle_1.png'>";
+            document.getElementById("text2").innerHTML = "Kliko dhe rimbush<br>energjinë tënde pa pushim<br>me<br>INTELIGJENCËN E ZEMRËS SATE";
+            tempSprache = "sq";
+            wendeEigeneInhalteSpracheAn("sq");
+            localStorage.setItem("langEnergie", "sq");
+            localStorage.setItem("langEnergieText1", "Stacioni yt i energjisë<br><img src='img/energietankstelle_1.png'>");
+            localStorage.setItem("langEnergieText2", "Kliko dhe rimbush<br>energjinë tënde pa pushim<br>me<br>INTELIGJENCËN E ZEMRËS SATE");
+            break;
+        case "hr":
+            document.getElementById("text1").innerHTML = "Tvoja energetska postaja<br><img src='img/energietankstelle_1.png'>";
+            document.getElementById("text2").innerHTML = "Klikni i uvijek iznova<br>napuni svoju energiju<br>uz pomoć svoje<br>INTELIGENCIJE SRCA";
+            tempSprache = "hr";
+            wendeEigeneInhalteSpracheAn("hr");
+            localStorage.setItem("langEnergie", "hr");
+            localStorage.setItem("langEnergieText1", "Tvoja energetska postaja<br><img src='img/energietankstelle_1.png'>");
+            localStorage.setItem("langEnergieText2", "Klikni i uvijek iznova<br>napuni svoju energiju<br>uz pomoć svoje<br>INTELIGENCIJE SRCA");
+            break;
         default:
             startBild(); // fallback auf lokale oder Standard-Sprache
     }
@@ -453,6 +471,19 @@ mc_china.on("panleft panright panup pandown tap press", function (ev) {
 	localStorage.setItem("langEnergieText2", "点击并一次又一次地<br>为自己充能<br>用你的心智");
 });
 
+//btn_albanien und btn_kroatien: gleiche Wirkung wie die übrigen Flaggen, Texte stehen in setLanguage()
+[["btn_albanien", "sq"], ["btn_kroatien", "hr"]].forEach(function (paar) {
+	var btn = document.getElementById(paar[0]);
+	if (!btn) return;
+	var mc = new Hammer(btn);
+	mc.get('pan').set({
+		direction: Hammer.DIRECTION_ALL
+	});
+	mc.on("panleft panright panup pandown tap press", function (ev) {
+		setLanguage(paar[1]);
+	});
+});
+
 //end language
 
 var meinBild;
@@ -541,6 +572,7 @@ function energieAnzeigen(tempSelected) {
 		loescheElement(document.getElementById("sprache"));
 		loescheElement(document.getElementById("sprache1"));
 		loescheElement(document.getElementById("sprache2"));
+		loescheElement(document.getElementById("sprache3"));
 
 		// Share-Button erst jetzt anzeigen, da vorher noch kein Bild/Spruch existiert
 		// TEMPORÄR DEAKTIVIERT (siehe SHARE_BUTTON_AKTIV weiter oben): Button
@@ -917,6 +949,16 @@ function energieJetztAnzeigen(boolAnzeige) {
 
 	if (tempSprache === "china") {
 		sprachArray = motivationTextChina;
+		countText = sprachArray.length;
+	}
+
+	if (tempSprache === "sq") {
+		sprachArray = motivationTextSq;
+		countText = sprachArray.length;
+	}
+
+	if (tempSprache === "hr") {
+		sprachArray = motivationTextHr;
 		countText = sprachArray.length;
 	}
 	var spruchErgebnis = ziehNaechstenSpruch(sprachArray, countText);

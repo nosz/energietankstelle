@@ -22,7 +22,8 @@
 	// Sprachcode der App -> Sprache der Spracherkennung.
 	var ERKENNUNG_SPRACHE = {
 		de: "de-DE", en: "en-US", es: "es-ES", pl: "pl-PL", it: "it-IT", ru: "ru-RU",
-		tu: "tr-TR", vi: "vi-VN", ba: "bn-BD", un: "hu-HU", ukr: "uk-UA", china: "zh-CN"
+		tu: "tr-TR", vi: "vi-VN", ba: "bn-BD", un: "hu-HU", ukr: "uk-UA", china: "zh-CN",
+		sq: "sq-AL", hr: "hr-HR"
 	};
 
 	// Texte: [0 Knopf "einsprechen", 1 "Fertig", 2 "Ich höre zu", 3 Hinweis mit Texterkennung, 4 "Aufnahme fertig ... tippe auf",
@@ -67,7 +68,13 @@
 			"Крок 1: торкніться мікрофона й промовте своє повідомлення. Текст з’явиться в полі. Потім ви запишете його власним голосом.", "Крок 2: прочитайте текст уголос, щоб записати свій голос.", "Текст не розпізнано. Введіть його в поле, а потім запишіть власним голосом.", "Записати голос", "Продиктувати знову", "Прочитайте текст уголос … потім торкніться «Готово»."],
 		china: ["录制你的话", "完成", "正在聆听…请说话。", "点击麦克风并说出你的话。文字会出现在输入框，录音会与它关联。", "录音完成。检查文字并点击", "播放", "重新录制", "删除", "麦克风未被允许", "无法录音", "点击麦克风并说出你的话。请在输入框中输入文字，录音会与它关联。",
 			"未能自动识别文字。请再说一遍进行听写，或直接输入到文本框。", "你的浏览器无法将语音转换为文字。请在文本框中输入文字。", "语音输入文字", "语音识别需要网络。请在文本框中输入文字。", "正在识别文字…", "你是以本地文件方式打开应用的，因此浏览器每次录音都会再次询问麦克风。请通过网址打开应用，这样只需允许一次。",
-			"第1步：点击麦克风并说出你的话，文字会出现在输入框。然后用你自己的声音录制。", "第2步：现在大声朗读这段文字，以录下你的声音。", "未能识别文字。请在输入框中输入文字，然后用你的声音录制。", "录制声音", "重新听写", "现在大声朗读文字……然后点击“完成”。"]
+			"第1步：点击麦克风并说出你的话，文字会出现在输入框。然后用你自己的声音录制。", "第2步：现在大声朗读这段文字，以录下你的声音。", "未能识别文字。请在输入框中输入文字，然后用你的声音录制。", "录制声音", "重新听写", "现在大声朗读文字……然后点击“完成”。"],
+		sq: ["Inço mesazhin tënd", "Gati", "Po dëgjoj … fol tani.", "Prek mikrofonin dhe thuaj mesazhin tënd. Teksti shfaqet në fushë dhe regjistrimi lidhet me të.", "Regjistrimi u krye. Kontrollo tekstin dhe prek", "Dëgjo", "Inço përsëri", "Fshi", "Mikrofoni nuk lejohet", "Regjistrimi nuk është i mundur", "Prek mikrofonin dhe thuaj mesazhin tënd. Shkruaj tekstin në fushë; regjistrimi lidhet me të.",
+			"Teksti nuk u njoh automatikisht. Thuaje përsëri për ta diktuar ose shkruaje në fushë.", "Shfletuesi yt nuk mund ta kthejë të folurën në tekst. Të lutem shkruaje tekstin në fushë.", "Dikto tekstin", "Njohja e zërit kërkon internet. Të lutem shkruaje tekstin në fushë.", "Teksti po njihet …", "E ke hapur aplikacionin si skedar lokal, prandaj shfletuesi kërkon mikrofonin në çdo regjistrim. Hape aplikacionin nga adresa e tij në internet; atëherë mjafton ta lejosh një herë.",
+			"Hapi 1: Prek mikrofonin dhe thuaj mesazhin tënd. Teksti shfaqet në fushë. Pastaj e inçizon me zërin tënd.", "Hapi 2: Lexoje tani tekstin me zë, që të inçizohet zëri yt.", "Teksti nuk u njoh. Shkruaje në fushë dhe pastaj inçizoje me zërin tënd.", "Inço zërin", "Dikto përsëri", "Lexoje tani tekstin me zë … pastaj prek Gati."],
+		hr: ["Snimi svoju poruku", "Gotovo", "Slušam … govori sada.", "Dodirni mikrofon i izgovori svoju poruku. Tekst se pojavljuje u polju, a snimka se povezuje s njim.", "Snimka je gotova. Provjeri tekst i dodirni", "Poslušaj", "Snimi ponovno", "Izbriši", "Mikrofon nije dopušten", "Snimanje nije moguće", "Dodirni mikrofon i izgovori svoju poruku. Upiši tekst u polje; snimka se povezuje s njim.",
+			"Tekst nije automatski prepoznat. Izgovori ga ponovno za diktiranje ili ga upiši u polje.", "Tvoj preglednik ne može pretvoriti govor u tekst. Upiši tekst u polje.", "Diktiraj tekst", "Prepoznavanje govora treba internetsku vezu. Upiši tekst u polje.", "Tekst se prepoznaje …", "Aplikacija je otvorena kao lokalna datoteka, zato preglednik kod svakog snimanja ponovno traži mikrofon. Otvori aplikaciju preko njezine web-adrese, tada je dovoljno jednom dopustiti.",
+			"Korak 1: Dodirni mikrofon i izgovori svoju poruku. Tekst se pojavljuje u polju. Zatim ga snimiš svojim glasom.", "Korak 2: Sada naglas pročitaj tekst kako bi se snimio tvoj glas.", "Tekst nije prepoznat. Upiši ga u polje, a zatim ga snimi svojim glasom.", "Snimi glas", "Diktiraj ponovno", "Sada naglas pročitaj tekst … zatim dodirni Gotovo."]
 	};
 
 	var LOKALE_DATEI = location.protocol === "file:";

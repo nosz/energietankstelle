@@ -9,7 +9,7 @@
 (function () {
 	"use strict";
 
-	var SPRACHEN = ["de", "en", "es", "pl", "it", "ru", "tu", "vi", "ba", "un", "ukr", "china"];
+	var SPRACHEN = ["de", "en", "es", "pl", "it", "ru", "tu", "vi", "ba", "un", "ukr", "china", "sq", "hr"];
 
 	// An/Aus: [An, Aus] je Sprache (Tabelle aus einstellungen.js). Fehlt eine Sprache, gilt "en".
 	var AN_AUS = window.energieAnAus;
@@ -33,7 +33,9 @@
 				ba: "শুধু আমার লেখা দেখান",
 				un: "Csak saját szövegek megjelenítése",
 				ukr: "Показувати лише мої тексти",
-				china: "仅显示我自己的文字"
+				china: "仅显示我自己的文字",
+				sq: "Shfaq vetëm tekstet e mia",
+				hr: "Prikaži samo moje tekstove"
 			}
 		},
 		{
@@ -53,7 +55,9 @@
 				ba: "শুধু আমার ছবি দেখান",
 				un: "Csak saját képek megjelenítése",
 				ukr: "Показувати лише мої зображення",
-				china: "仅显示我自己的图片"
+				china: "仅显示我自己的图片",
+				sq: "Shfaq vetëm fotot e mia",
+				hr: "Prikaži samo moje slike"
 			}
 		}
 	];
@@ -107,7 +111,7 @@
 		if (btnEigene) btnEigene.addEventListener("click", aktualisieren);
 		document.addEventListener("energie:sprache", aktualisieren);
 		document.addEventListener("click", function (ev) {
-			if (ev.target.closest && ev.target.closest("#sprache, #sprache1, #sprache2")) {
+			if (ev.target.closest && ev.target.closest("#sprache, #sprache1, #sprache2, #sprache3")) {
 				setTimeout(aktualisieren, 50);
 			}
 		});

@@ -31,7 +31,9 @@
 		{ code: "un", bild: "img/ungarn.jpg", name: "Magyar" },
 		{ code: "ba", bild: "img/bangla.jpg", name: "বাংলা" },
 		{ code: "ukr", bild: "img/ukraine.jpg", name: "Українська" },
-		{ code: "china", bild: "img/china.jpg", name: "中文" }
+		{ code: "china", bild: "img/china.jpg", name: "中文" },
+		{ code: "sq", bild: "img/albanien.svg", name: "Shqip" },
+		{ code: "hr", bild: "img/kroatien.svg", name: "Hrvatski" }
 	];
 
 	// Texte je Sprache: [Reiter "Optionen", "Sprache", "Anzeige & Ton", "Version"]. Fehlt eine Sprache, gilt "en".
@@ -47,13 +49,16 @@
 		ba: ["⚙️ অপশন", "ভাষা", "প্রদর্শন ও শব্দ", "সংস্করণ"],
 		un: ["⚙️ Opciók", "Nyelv", "Megjelenítés és hang", "Verzió"],
 		ukr: ["⚙️ Опції", "Мова", "Екран і звук", "Версія"],
-		china: ["⚙️ 选项", "语言", "显示与声音", "版本"]
+		china: ["⚙️ 选项", "语言", "显示与声音", "版本"],
+		sq: ["⚙️ Opsione", "Gjuha", "Ekrani dhe zëri", "Versioni"],
+		hr: ["⚙️ Opcije", "Jezik", "Zaslon i zvuk", "Verzija"]
 	};
 
 	// Überschrift des Panels mit dem Backup-Button.
 	var DATEN = {
 		de: "Daten", en: "Data", es: "Datos", pl: "Dane", it: "Dati", ru: "Данные", tu: "Veri",
-		vi: "Dữ liệu", ba: "ডেটা", un: "Adatok", ukr: "Дані", china: "数据"
+		vi: "Dữ liệu", ba: "ডেটা", un: "Adatok", ukr: "Дані", china: "数据",
+		sq: "Të dhënat", hr: "Podaci"
 	};
 
 	function sprache() {
@@ -124,7 +129,8 @@
 	window.energieAnAus = {
 		de: ["An", "Aus"], en: ["On", "Off"], es: ["Activado", "Desactivado"], pl: ["Wł.", "Wył."],
 		it: ["Attivo", "Spento"], ru: ["Вкл.", "Выкл."], tu: ["Açık", "Kapalı"], vi: ["Bật", "Tắt"],
-		ba: ["চালু", "বন্ধ"], un: ["Be", "Ki"], ukr: ["Увімк.", "Вимк."], china: ["开", "关"]
+		ba: ["চালু", "বন্ধ"], un: ["Be", "Ki"], ukr: ["Увімк.", "Вимк."], china: ["开", "关"],
+		sq: ["Ndezur", "Fikur"], hr: ["Uklj.", "Isklj."]
 	};
 
 	// Der optionale dritte Parameter nennt die Liste, in die die Zeile kommt (Standard: "Anzeige & Ton").
@@ -181,7 +187,7 @@
 	// Sprachwechsel über die Flaggen der Startseite und über dieses Panel.
 	document.addEventListener("energie:sprache", texteSetzen);
 	document.addEventListener("click", function (ev) {
-		if (ev.target.closest && ev.target.closest("#sprache, #sprache1, #sprache2")) {
+		if (ev.target.closest && ev.target.closest("#sprache, #sprache1, #sprache2, #sprache3")) {
 			setTimeout(function () {
 				texteSetzen();
 				document.dispatchEvent(new CustomEvent("energie:sprache"));
@@ -202,7 +208,8 @@
 	// Beschriftung des Zahnrads (für Screenreader und Tooltip) in der gewählten Sprache.
 	var ZAHNRAD = {
 		de: "Einstellungen", en: "Settings", es: "Ajustes", pl: "Ustawienia", it: "Impostazioni", ru: "Настройки",
-		tu: "Ayarlar", vi: "Cài đặt", ba: "সেটিংস", un: "Beállítások", ukr: "Налаштування", china: "设置"
+		tu: "Ayarlar", vi: "Cài đặt", ba: "সেটিংস", un: "Beállítások", ukr: "Налаштування", china: "设置",
+		sq: "Cilësimet", hr: "Postavke"
 	};
 	function zahnradBeschriften() {
 		if (!btnEigene) return;
