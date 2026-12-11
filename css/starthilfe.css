@@ -2,7 +2,8 @@
    (die Reihen bleiben im HTML, damit die bestehende Logik unberührt bleibt) ---- */
 #sprache,
 #sprache1,
-#sprache2 {
+#sprache2,
+#sprache3 {
   display: none;
 }
 

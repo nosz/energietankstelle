@@ -378,7 +378,8 @@ a:focus {
    volle Fläche sichtbar. */
 #sprache img,
 #sprache1 img,
-#sprache2 img {
+#sprache2 img,
+#sprache3 img {
   width: clamp(52px, 14vw, 90px);
   height: clamp(26px, 7vw, 45px);
   object-fit: cover;
@@ -394,7 +395,8 @@ a:focus {
    großem Rahmen. */
 #sprache .btn,
 #sprache1 .btn,
-#sprache2 .btn {
+#sprache2 .btn,
+#sprache3 .btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -417,7 +419,8 @@ a:focus {
   background-color: #f0f0f0;
 }
 
-#sprache1 > .btn-group:nth-child(2n+1) .btn {
+#sprache1 > .btn-group:nth-child(2n+1) .btn,
+#sprache3 > .btn-group:nth-child(2n+1) .btn {
   background-color: #f0f0f0;
 }
 
